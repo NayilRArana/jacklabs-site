@@ -350,7 +350,7 @@ JOSHUA_BIO = ("Joshua Purewal is a Research Assistant in AI/ML Systems at JackLa
 
 def team_card(initials, name, title, label, bio):
     return ('<div class="bg-white rounded-lg border border-stone-200 shadow-sm overflow-hidden">'
-            '<div class="w-full h-80 bg-zinc-900 flex items-center justify-center relative" role="img" aria-label="' + name + ', ' + title + '">'
+            '<div class="w-full bg-zinc-900 flex items-center justify-center relative" style="aspect-ratio:4 / 5" role="img" aria-label="' + name + ', ' + title + '">'
             '<div class="absolute inset-0" style="background:radial-gradient(circle at 50% 42%, rgba(210,181,69,0.22), rgba(24,24,27,0) 62%)"></div>'
             '<div class="relative text-center">'
             '<p class="font-faustina font-bold" style="font-size:4.5rem; line-height:1; color:#d2b545; letter-spacing:0.04em">' + initials + '</p>'
@@ -365,7 +365,7 @@ def team_card(initials, name, title, label, bio):
 
 def team_grid():
     nayil = ('<div class="bg-white rounded-lg border border-stone-200 shadow-sm overflow-hidden">'
-             '<img alt="Nayil R. Arana, Managing Director of JackLabs.ai" class="w-full h-80 object-cover object-top" src="assets/nayil.jpg">'
+             '<img alt="Nayil R. Arana, Managing Director of JackLabs.ai" class="w-full h-auto" width="800" height="1000" src="assets/nayil.jpg">'
              '<div class="p-6"><div class="h-0.5 w-12 bg-gold-primary mb-4"></div>'
              '<h3 class="text-2xl font-bold font-faustina text-zinc-800">Nayil R. Arana, MS</h3>'
              '<p class="text-gold-primary font-semibold tracking-wide text-sm uppercase mt-1 mb-3">Managing Director</p>'
