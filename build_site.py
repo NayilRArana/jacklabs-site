@@ -778,7 +778,17 @@ lumen_html = r"""<!DOCTYPE html>
         var b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-pressed', 'false');
-        b.innerHTML = '<svg viewBox="' + p.v + '" data-s="' + p.s + '" aria-hidden="true">' + draw(p) + '</svg><span>' + p.n + '</span>';
+        b.setAttribute('aria-label', p.n);
+        var thumb = document.createElementNS(NS, 'svg');
+        thumb.setAttribute('viewBox', p.v);
+        thumb.setAttribute('data-s', p.s);
+        thumb.setAttribute('aria-hidden', 'true');
+        thumb.innerHTML = draw(p);
+        Array.prototype.forEach.call(thumb.querySelectorAll('text'), function (t) { t.remove(); });
+        b.appendChild(thumb);
+        var label = document.createElement('span');
+        label.textContent = p.n;
+        b.appendChild(label);
         b.addEventListener('click', function () { setPose(i); });
         poseHost.appendChild(b);
       });
@@ -794,6 +804,11 @@ lumen_html = r"""<!DOCTYPE html>
     });
     svg.addEventListener('pointermove', function (e) { setGaze(e.clientX, e.clientY); }, { passive: true });
     svg.addEventListener('pointerleave', resetGaze);
+
+    svg.addEventListener('lumen:set-state', function (e) {
+      var m = e.detail && e.detail.mood;
+      if (m) setMood(m);
+    });
 
     var start = svg.getAttribute('data-s') || 'idle';
     if (POSES.some(function (p) { return p.n === start; })) setPose(POSES.findIndex(function (p) { return p.n === start; }));
@@ -833,7 +848,7 @@ lumen_html = r"""<!DOCTYPE html>
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 @keyframes blink{0%,94%,100%{opacity:0}96%,98%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.body,.orb,.sprout,.lids{animation:none!important}}
-@media (max-width:620px){.lumen-wrap{grid-template-columns:minmax(0,1fr);gap:12px;text-align:center}.lumen-list{text-align:left;margin:10px 0 16px}.fig{width:104px;max-width:104px}.lumen-wrap h1{margin-top:0}}
+@media (max-width:620px){.lumen-wrap{grid-template-columns:minmax(0,1fr);gap:8px;text-align:center}.lumen-list{text-align:left;margin:6px 0 8px}.lumen-list li{padding:5px 0;font-size:16px}.plain h1{font-size:36px}.plain p{margin-top:10px}.plain p.lumen-note{font-size:16px}.lumen-btn{padding:10px 24px}[data-lumen-avatar] .fig{width:104px;max-width:104px}.lumen-wrap h1{margin-top:0}}
 </style>
 </head>
 <body>
@@ -955,7 +970,10 @@ lumen_html = r"""<!DOCTYPE html>
   function showClosed() {
     btn.hidden = true;
     closedMsg.hidden = false;
-    if (fig) fig.setAttribute('data-s', 'rest');
+    if (fig) {
+      fig.setAttribute('data-s', 'rest');
+      fig.dispatchEvent(new CustomEvent('lumen:set-state', { detail: { mood: 'rest' } }));
+    }
   }
   function showOpen() {
     closedMsg.hidden = true;
